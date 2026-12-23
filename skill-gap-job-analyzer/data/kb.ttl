@@ -1,0 +1,404 @@
+@prefix ex: <http://example.org/jobmatch#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:AliRaza a ex:Candidate ;
+    rdfs:label "Ali Raza" ;
+    ex:educationLevel "Master" ;
+    ex:hasSkill ex:Docker,
+        ex:Git,
+        ex:Pandas,
+        ex:PyTorch,
+        ex:Python,
+        ex:SQL,
+        ex:Statistics ;
+    ex:yearsExperience 3 .
+
+ex:AyeshaMalik a ex:Candidate ;
+    rdfs:label "Ayesha Malik" ;
+    ex:educationLevel "Bachelor" ;
+    ex:hasSkill ex:AWS,
+        ex:CICD,
+        ex:Docker,
+        ex:Git,
+        ex:Kubernetes,
+        ex:Linux,
+        ex:Python,
+        ex:Terraform ;
+    ex:yearsExperience 5 .
+
+ex:BackendDeveloper a ex:Job ;
+    rdfs:label "Backend Developer" ;
+    ex:minEducation "Bachelor" ;
+    ex:minYearsExperience 2 ;
+    ex:requiresMandatory ex:BackendDevelopment,
+        ex:Docker,
+        ex:Git,
+        ex:Python,
+        ex:SQL ;
+    ex:requiresOptional ex:AWS,
+        ex:Kubernetes,
+        ex:PostgreSQL .
+
+ex:BilalAhmed a ex:Candidate ;
+    rdfs:label "Bilal Ahmed" ;
+    ex:educationLevel "Bachelor" ;
+    ex:hasSkill ex:Git,
+        ex:Pandas,
+        ex:Python,
+        ex:ScikitLearn ;
+    ex:yearsExperience 1 .
+
+ex:ComputerVisionEngineer a ex:Job ;
+    rdfs:label "Computer Vision Engineer" ;
+    ex:minEducation "Master" ;
+    ex:minYearsExperience 2 ;
+    ex:requiresMandatory ex:ComputerVision,
+        ex:DeepLearning,
+        ex:Linux,
+        ex:Python ;
+    ex:requiresOptional ex:CPlusPlus,
+        ex:Docker,
+        ex:OpenCV .
+
+ex:DataAnalyst a ex:Job ;
+    rdfs:label "Data Analyst" ;
+    ex:minEducation "Bachelor" ;
+    ex:minYearsExperience 1 ;
+    ex:requiresMandatory ex:DataAnalysis,
+        ex:DataVisualization,
+        ex:Excel,
+        ex:SQL ;
+    ex:requiresOptional ex:R,
+        ex:Statistics,
+        ex:Tableau .
+
+ex:DataScientist a ex:Job ;
+    rdfs:label "Data Scientist" ;
+    ex:minEducation "Bachelor" ;
+    ex:minYearsExperience 2 ;
+    ex:requiresMandatory ex:MachineLearning,
+        ex:Python,
+        ex:SQL,
+        ex:Statistics ;
+    ex:requiresOptional ex:DataVisualization,
+        ex:Pandas,
+        ex:ScikitLearn .
+
+ex:DevOpsEngineer a ex:Job ;
+    rdfs:label "DevOps Engineer" ;
+    ex:minEducation "Bachelor" ;
+    ex:minYearsExperience 3 ;
+    ex:requiresMandatory ex:AWS,
+        ex:CICD,
+        ex:Docker,
+        ex:Kubernetes,
+        ex:Linux ;
+    ex:requiresOptional ex:Python,
+        ex:Terraform .
+
+ex:FastAPI a ex:Framework ;
+    rdfs:label "FastAPI" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:BackendDevelopment .
+
+ex:FatimaNoor a ex:Candidate ;
+    rdfs:label "Fatima Noor" ;
+    ex:educationLevel "Master" ;
+    ex:hasSkill ex:Git,
+        ex:Linux,
+        ex:OpenCV,
+        ex:PyTorch ;
+    ex:yearsExperience 2 .
+
+ex:Flask a ex:Framework ;
+    rdfs:label "Flask" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:BackendDevelopment .
+
+ex:FrontendDeveloper a ex:Job ;
+    rdfs:label "Frontend Developer" ;
+    ex:minEducation "Bachelor" ;
+    ex:minYearsExperience 1 ;
+    ex:requiresMandatory ex:FrontendDevelopment,
+        ex:Git,
+        ex:JavaScript,
+        ex:React ;
+    ex:requiresOptional ex:NodeJs,
+        ex:TypeScript .
+
+ex:HassanAli a ex:Candidate ;
+    rdfs:label "Hassan Ali" ;
+    ex:educationLevel "Bachelor" ;
+    ex:hasSkill ex:Docker,
+        ex:Git,
+        ex:JavaScript,
+        ex:NodeJs,
+        ex:React,
+        ex:TypeScript ;
+    ex:yearsExperience 3 .
+
+ex:Java a ex:ProgrammingLanguage ;
+    rdfs:label "Java" .
+
+ex:MLEngineer a ex:Job ;
+    rdfs:label "ML Engineer" ;
+    ex:minEducation "Bachelor" ;
+    ex:minYearsExperience 3 ;
+    ex:requiresMandatory ex:DeepLearning,
+        ex:Docker,
+        ex:Git,
+        ex:MachineLearning,
+        ex:Python ;
+    ex:requiresOptional ex:AWS,
+        ex:Kubernetes,
+        ex:PyTorch,
+        ex:TensorFlow .
+
+ex:MongoDB a ex:Tool ;
+    rdfs:label "MongoDB" ;
+    ex:subSkillOf ex:Databases ;
+    skos:altLabel "Mongo" .
+
+ex:NLPEngineer a ex:Job ;
+    rdfs:label "NLP Engineer" ;
+    ex:minEducation "Master" ;
+    ex:minYearsExperience 2 ;
+    ex:requiresMandatory ex:DeepLearning,
+        ex:Git,
+        ex:NLP,
+        ex:Python ;
+    ex:requiresOptional ex:Docker,
+        ex:PyTorch,
+        ex:SpaCy .
+
+ex:NumPy a ex:Framework ;
+    rdfs:label "NumPy" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:DataAnalysis .
+
+ex:OmarFarooq a ex:Candidate ;
+    rdfs:label "Omar Farooq" ;
+    ex:educationLevel "Master" ;
+    ex:hasSkill ex:Git,
+        ex:Python,
+        ex:SpaCy,
+        ex:Statistics,
+        ex:TensorFlow ;
+    ex:yearsExperience 2 .
+
+ex:SaraKhan a ex:Candidate ;
+    rdfs:label "Sara Khan" ;
+    ex:educationLevel "Bachelor" ;
+    ex:hasSkill ex:Excel,
+        ex:Pandas,
+        ex:Python,
+        ex:SQL,
+        ex:Statistics,
+        ex:Tableau ;
+    ex:yearsExperience 2 .
+
+ex:ZainAbbas a ex:Candidate ;
+    rdfs:label "Zain Abbas" ;
+    ex:educationLevel "Bachelor" ;
+    ex:hasSkill ex:AWS,
+        ex:Django,
+        ex:Docker,
+        ex:Git,
+        ex:Linux,
+        ex:PostgreSQL,
+        ex:Python,
+        ex:SQL ;
+    ex:yearsExperience 4 .
+
+ex:CPlusPlus a ex:ProgrammingLanguage ;
+    rdfs:label "C++" ;
+    skos:altLabel "CPP" .
+
+ex:CloudComputing a ex:Domain ;
+    rdfs:label "Cloud Computing" ;
+    skos:altLabel "Cloud" .
+
+ex:Django a ex:Framework ;
+    rdfs:label "Django" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:BackendDevelopment .
+
+ex:R a ex:ProgrammingLanguage ;
+    rdfs:label "R" ;
+    skos:altLabel "R language" .
+
+ex:CICD a ex:Tool ;
+    rdfs:label "CI/CD" ;
+    ex:requiresPrerequisite ex:Git ;
+    ex:subSkillOf ex:DevOps ;
+    skos:altLabel "CICD",
+        "Continuous Integration" .
+
+ex:ComputerVision a ex:Domain ;
+    rdfs:label "Computer Vision" ;
+    ex:subSkillOf ex:MachineLearning .
+
+ex:Excel a ex:Tool ;
+    rdfs:label "Excel" ;
+    skos:altLabel "MS Excel",
+        "Microsoft Excel" .
+
+ex:FrontendDevelopment a ex:Domain ;
+    rdfs:label "Frontend Development" ;
+    ex:subSkillOf ex:WebDevelopment ;
+    skos:altLabel "Front end Development" .
+
+ex:NLP a ex:Domain ;
+    rdfs:label "NLP" ;
+    ex:subSkillOf ex:MachineLearning ;
+    skos:altLabel "Natural Language Processing" .
+
+ex:NodeJs a ex:Framework ;
+    rdfs:label "Node.js" ;
+    ex:requiresPrerequisite ex:JavaScript ;
+    ex:subSkillOf ex:BackendDevelopment ;
+    skos:altLabel "NodeJS" .
+
+ex:OpenCV a ex:Framework ;
+    rdfs:label "OpenCV" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:ComputerVision ;
+    skos:altLabel "cv2" .
+
+ex:PostgreSQL a ex:Tool ;
+    rdfs:label "PostgreSQL" ;
+    ex:subSkillOf ex:Databases ;
+    skos:altLabel "Postgres" .
+
+ex:React a ex:Framework ;
+    rdfs:label "React" ;
+    ex:requiresPrerequisite ex:JavaScript ;
+    ex:subSkillOf ex:FrontendDevelopment ;
+    skos:altLabel "React.js",
+        "ReactJS" .
+
+ex:ScikitLearn a ex:Framework ;
+    rdfs:label "Scikit-learn" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:MachineLearning ;
+    skos:altLabel "sklearn" .
+
+ex:SpaCy a ex:Framework ;
+    rdfs:label "spaCy" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:NLP .
+
+ex:Tableau a ex:Tool ;
+    rdfs:label "Tableau" ;
+    ex:subSkillOf ex:DataVisualization .
+
+ex:TensorFlow a ex:Framework ;
+    rdfs:label "TensorFlow" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:DeepLearning .
+
+ex:Terraform a ex:Tool ;
+    rdfs:label "Terraform" ;
+    ex:subSkillOf ex:DevOps ;
+    skos:altLabel "IaC",
+        "Infrastructure as Code" .
+
+ex:TypeScript a ex:ProgrammingLanguage ;
+    rdfs:label "TypeScript" ;
+    ex:subSkillOf ex:JavaScript .
+
+ex:WebDevelopment a ex:Domain ;
+    rdfs:label "Web Development" ;
+    skos:altLabel "Web Dev" .
+
+ex:DataVisualization a ex:Domain ;
+    rdfs:label "Data Visualization" ;
+    ex:subSkillOf ex:DataAnalysis ;
+    skos:altLabel "Data Visualisation",
+        "Dataviz" .
+
+ex:Databases a ex:Domain ;
+    rdfs:label "Databases" ;
+    skos:altLabel "DBMS",
+        "Database" .
+
+ex:DataAnalysis a ex:Domain ;
+    rdfs:label "Data Analysis" ;
+    skos:altLabel "Data Analytics" .
+
+ex:DevOps a ex:Domain ;
+    rdfs:label "DevOps" .
+
+ex:Kubernetes a ex:Tool ;
+    rdfs:label "Kubernetes" ;
+    ex:requiresPrerequisite ex:Docker ;
+    ex:subSkillOf ex:DevOps ;
+    skos:altLabel "K8s" .
+
+ex:Pandas a ex:Framework ;
+    rdfs:label "Pandas" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:DataAnalysis .
+
+ex:PyTorch a ex:Framework ;
+    rdfs:label "PyTorch" ;
+    ex:requiresPrerequisite ex:Python ;
+    ex:subSkillOf ex:DeepLearning ;
+    skos:altLabel "Torch" .
+
+ex:AWS a ex:Tool ;
+    rdfs:label "AWS" ;
+    ex:subSkillOf ex:CloudComputing ;
+    skos:altLabel "Amazon Web Services" .
+
+ex:BackendDevelopment a ex:Domain ;
+    rdfs:label "Backend Development" ;
+    ex:subSkillOf ex:WebDevelopment ;
+    skos:altLabel "Back end Development" .
+
+ex:DeepLearning a ex:Domain ;
+    rdfs:label "Deep Learning" ;
+    ex:requiresPrerequisite ex:MachineLearning,
+        ex:Python,
+        ex:Statistics ;
+    ex:subSkillOf ex:MachineLearning ;
+    skos:altLabel "DL",
+        "Neural Networks" .
+
+ex:JavaScript a ex:ProgrammingLanguage ;
+    rdfs:label "JavaScript" ;
+    skos:altLabel "ECMAScript",
+        "JS" .
+
+ex:Linux a ex:Tool ;
+    rdfs:label "Linux" .
+
+ex:SQL a ex:ProgrammingLanguage ;
+    rdfs:label "SQL" ;
+    ex:subSkillOf ex:Databases ;
+    skos:altLabel "Structured Query Language" .
+
+ex:Statistics a ex:Domain ;
+    rdfs:label "Statistics" ;
+    skos:altLabel "Statistical Analysis",
+        "Stats" .
+
+ex:MachineLearning a ex:Domain ;
+    rdfs:label "Machine Learning" ;
+    skos:altLabel "ML" .
+
+ex:Docker a ex:Tool ;
+    rdfs:label "Docker" ;
+    ex:subSkillOf ex:DevOps ;
+    skos:altLabel "Containerization" .
+
+ex:Git a ex:Tool ;
+    rdfs:label "Git" ;
+    skos:altLabel "Version Control" .
+
+ex:Python a ex:ProgrammingLanguage ;
+    rdfs:label "Python" ;
+    skos:altLabel "Python3" .
+

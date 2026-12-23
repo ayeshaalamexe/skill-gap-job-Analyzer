@@ -1,0 +1,413 @@
+{
+ "cv": [
+  {
+   "candidate": "Ali Raza",
+   "text": "Ali Raza — Master's degree in Computer Science. 3 years of experience. Skills: Python, PyTorch, SQL, Statistics, Pandas, Git and Docker.",
+   "skills": [
+    "Python",
+    "PyTorch",
+    "SQL",
+    "Statistics",
+    "Pandas",
+    "Git",
+    "Docker"
+   ],
+   "years": 3,
+   "education": "Master"
+  },
+  {
+   "candidate": "Sara Khan",
+   "text": "Sara Khan — Bachelor's degree in Computer Science. 2 years of experience. Skills: Python, SQL, Statistics, Pandas, Tableau and Excel.",
+   "skills": [
+    "Python",
+    "SQL",
+    "Statistics",
+    "Pandas",
+    "Tableau",
+    "Excel"
+   ],
+   "years": 2,
+   "education": "Bachelor"
+  },
+  {
+   "candidate": "Zain Abbas",
+   "text": "Zain Abbas — Bachelor's degree in Computer Science. 4 years of experience. Skills: Python, Django, SQL, PostgreSQL, Git, Docker, Linux and AWS.",
+   "skills": [
+    "Python",
+    "Django",
+    "SQL",
+    "PostgreSQL",
+    "Git",
+    "Docker",
+    "Linux",
+    "AWS"
+   ],
+   "years": 4,
+   "education": "Bachelor"
+  },
+  {
+   "candidate": "Fatima Noor",
+   "text": "Fatima Noor — Master's degree in Computer Science. 2 years of experience. Skills: PyTorch, OpenCV, Linux and Git.",
+   "skills": [
+    "PyTorch",
+    "OpenCV",
+    "Linux",
+    "Git"
+   ],
+   "years": 2,
+   "education": "Master"
+  },
+  {
+   "candidate": "Bilal Ahmed",
+   "text": "Bilal Ahmed — Bachelor's degree in Computer Science. 1 years of experience. Skills: Python, Scikit-learn, Pandas and Git.",
+   "skills": [
+    "Python",
+    "Scikit-learn",
+    "Pandas",
+    "Git"
+   ],
+   "years": 1,
+   "education": "Bachelor"
+  },
+  {
+   "candidate": "Hassan Ali",
+   "text": "Hassan Ali — Bachelor's degree in Computer Science. 3 years of experience. Skills: JavaScript, TypeScript, React, Node.js, Git and Docker.",
+   "skills": [
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Git",
+    "Docker"
+   ],
+   "years": 3,
+   "education": "Bachelor"
+  },
+  {
+   "candidate": "Ayesha Malik",
+   "text": "Ayesha Malik — Bachelor's degree in Computer Science. 5 years of experience. Skills: Python, Linux, Docker, Kubernetes, CI/CD, Git, AWS and Terraform.",
+   "skills": [
+    "Python",
+    "Linux",
+    "Docker",
+    "Kubernetes",
+    "CI/CD",
+    "Git",
+    "AWS",
+    "Terraform"
+   ],
+   "years": 5,
+   "education": "Bachelor"
+  },
+  {
+   "candidate": "Omar Farooq",
+   "text": "Omar Farooq — Master's degree in Computer Science. 2 years of experience. Skills: Python, spaCy, TensorFlow, Statistics and Git.",
+   "skills": [
+    "Python",
+    "spaCy",
+    "TensorFlow",
+    "Statistics",
+    "Git"
+   ],
+   "years": 2,
+   "education": "Master"
+  }
+ ],
+ "cv_hard": [
+  {
+   "id": "H1",
+   "text": "Recent BSc graduate with two years of hands-on work. Built NLP pipelines with spaCy and sklearn; deployed on k8s. Familiar with Postgres. Never used Docker.",
+   "skills": [
+    "NLP",
+    "spaCy",
+    "Scikit-learn",
+    "Kubernetes",
+    "PostgreSQL"
+   ]
+  },
+  {
+   "id": "H2",
+   "text": "I enjoy data work: crunching numbers in Excel and drawing dashboards in Tableau. Some Rust on weekends.",
+   "skills": [
+    "Excel",
+    "Tableau"
+   ]
+  },
+  {
+   "id": "H3",
+   "text": "Full-stack engineer: React and TypeScript on the front end, NodeJS and MongoDB on the back end, source control with Git.",
+   "skills": [
+    "React",
+    "TypeScript",
+    "Node.js",
+    "MongoDB",
+    "Git"
+   ]
+  },
+  {
+   "id": "H4",
+   "text": "Machine learning researcher using TensorFlow and Keras; strong with linear algebra. No experience with cloud platforms.",
+   "skills": [
+    "Machine Learning",
+    "TensorFlow"
+   ]
+  },
+  {
+   "id": "H5",
+   "text": "Linux sysadmin turned DevOps: Terraform, CI/CD pipelines in Jenkins, containers with Docker, running on AWS.",
+   "skills": [
+    "Linux",
+    "DevOps",
+    "Terraform",
+    "CI/CD",
+    "Docker",
+    "AWS"
+   ]
+  },
+  {
+   "id": "H6",
+   "text": "Python and R for statistical analysis; occasional C++ for performance-critical parts. Studied for a PhD in statistics.",
+   "skills": [
+    "Python",
+    "R",
+    "Statistics",
+    "C++"
+   ]
+  },
+  {
+   "id": "H7",
+   "text": "Wrote neural nets in Keras and automated releases with GitHub Actions. Comfortable on the command line of a Debian server.",
+   "skills": [
+    "Deep Learning",
+    "CI/CD",
+    "Linux"
+   ]
+  }
+ ],
+ "jd": [
+  {
+   "job": "Data Scientist",
+   "text": "Join our team. At least 2 years of experience and a Bachelor's degree. Requirements: Python, SQL, Statistics and Machine Learning. Preferred: Data Visualization, Scikit-learn and Pandas.",
+   "mandatory": [
+    "Python",
+    "SQL",
+    "Statistics",
+    "Machine Learning"
+   ],
+   "optional": [
+    "Data Visualization",
+    "Scikit-learn",
+    "Pandas"
+   ],
+   "min_years": 2,
+   "education": "Bachelor"
+  },
+  {
+   "job": "ML Engineer",
+   "text": "Join our team. At least 3 years of experience and a Bachelor's degree. Requirements: Python, Machine Learning, Deep Learning, Docker and Git. Preferred: Kubernetes, AWS, PyTorch and TensorFlow.",
+   "mandatory": [
+    "Python",
+    "Machine Learning",
+    "Deep Learning",
+    "Docker",
+    "Git"
+   ],
+   "optional": [
+    "Kubernetes",
+    "AWS",
+    "PyTorch",
+    "TensorFlow"
+   ],
+   "min_years": 3,
+   "education": "Bachelor"
+  },
+  {
+   "job": "Backend Developer",
+   "text": "Join our team. At least 2 years of experience and a Bachelor's degree. Requirements: Python, Backend Development, SQL, Git and Docker. Preferred: PostgreSQL, AWS and Kubernetes.",
+   "mandatory": [
+    "Python",
+    "Backend Development",
+    "SQL",
+    "Git",
+    "Docker"
+   ],
+   "optional": [
+    "PostgreSQL",
+    "AWS",
+    "Kubernetes"
+   ],
+   "min_years": 2,
+   "education": "Bachelor"
+  },
+  {
+   "job": "Frontend Developer",
+   "text": "Join our team. At least 1 years of experience and a Bachelor's degree. Requirements: JavaScript, Frontend Development, React and Git. Preferred: TypeScript and Node.js.",
+   "mandatory": [
+    "JavaScript",
+    "Frontend Development",
+    "React",
+    "Git"
+   ],
+   "optional": [
+    "TypeScript",
+    "Node.js"
+   ],
+   "min_years": 1,
+   "education": "Bachelor"
+  },
+  {
+   "job": "DevOps Engineer",
+   "text": "Join our team. At least 3 years of experience and a Bachelor's degree. Requirements: Linux, Docker, Kubernetes, CI/CD and AWS. Preferred: Terraform and Python.",
+   "mandatory": [
+    "Linux",
+    "Docker",
+    "Kubernetes",
+    "CI/CD",
+    "AWS"
+   ],
+   "optional": [
+    "Terraform",
+    "Python"
+   ],
+   "min_years": 3,
+   "education": "Bachelor"
+  },
+  {
+   "job": "Data Analyst",
+   "text": "Join our team. At least 1 years of experience and a Bachelor's degree. Requirements: SQL, Data Analysis, Data Visualization and Excel. Preferred: R, Tableau and Statistics.",
+   "mandatory": [
+    "SQL",
+    "Data Analysis",
+    "Data Visualization",
+    "Excel"
+   ],
+   "optional": [
+    "R",
+    "Tableau",
+    "Statistics"
+   ],
+   "min_years": 1,
+   "education": "Bachelor"
+  },
+  {
+   "job": "NLP Engineer",
+   "text": "Join our team. At least 2 years of experience and a Master's degree. Requirements: Python, NLP, Deep Learning and Git. Preferred: spaCy, PyTorch and Docker.",
+   "mandatory": [
+    "Python",
+    "NLP",
+    "Deep Learning",
+    "Git"
+   ],
+   "optional": [
+    "spaCy",
+    "PyTorch",
+    "Docker"
+   ],
+   "min_years": 2,
+   "education": "Master"
+  },
+  {
+   "job": "Computer Vision Engineer",
+   "text": "Join our team. At least 2 years of experience and a Master's degree. Requirements: Python, Computer Vision, Deep Learning and Linux. Preferred: OpenCV, C++ and Docker.",
+   "mandatory": [
+    "Python",
+    "Computer Vision",
+    "Deep Learning",
+    "Linux"
+   ],
+   "optional": [
+    "OpenCV",
+    "C++",
+    "Docker"
+   ],
+   "min_years": 2,
+   "education": "Master"
+  }
+ ],
+ "eligible": {
+  "Ali Raza": [
+   "Data Scientist",
+   "ML Engineer"
+  ],
+  "Sara Khan": [
+   "Data Analyst"
+  ],
+  "Zain Abbas": [
+   "Backend Developer"
+  ],
+  "Fatima Noor": [],
+  "Bilal Ahmed": [],
+  "Hassan Ali": [
+   "Frontend Developer"
+  ],
+  "Ayesha Malik": [
+   "DevOps Engineer"
+  ],
+  "Omar Farooq": [
+   "NLP Engineer"
+  ]
+ },
+ "missing": [
+  {
+   "candidate": "Sara Khan",
+   "job": "Data Scientist",
+   "missing": [
+    "Machine Learning"
+   ]
+  },
+  {
+   "candidate": "Bilal Ahmed",
+   "job": "ML Engineer",
+   "missing": [
+    "Deep Learning",
+    "Docker"
+   ]
+  },
+  {
+   "candidate": "Fatima Noor",
+   "job": "Computer Vision Engineer",
+   "missing": [
+    "Python"
+   ]
+  },
+  {
+   "candidate": "Hassan Ali",
+   "job": "Backend Developer",
+   "missing": [
+    "Python",
+    "SQL"
+   ]
+  },
+  {
+   "candidate": "Omar Farooq",
+   "job": "ML Engineer",
+   "missing": [
+    "Docker"
+   ]
+  },
+  {
+   "candidate": "Ayesha Malik",
+   "job": "Backend Developer",
+   "missing": [
+    "Backend Development",
+    "SQL"
+   ]
+  },
+  {
+   "candidate": "Ali Raza",
+   "job": "Data Analyst",
+   "missing": [
+    "Data Visualization",
+    "Excel"
+   ]
+  },
+  {
+   "candidate": "Zain Abbas",
+   "job": "Data Scientist",
+   "missing": [
+    "Machine Learning",
+    "Statistics"
+   ]
+  }
+ ]
+}

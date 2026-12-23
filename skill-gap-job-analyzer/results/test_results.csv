@@ -1,0 +1,29 @@
+id,category,description,input,expected,actual,passed
+T01,normal,"R1 transitivity: PyTorch ⊑ Machine Learning is inferred, not asserted",(PyTorch subSkillOf MachineLearning),"inferred=True, asserted=False","inferred=True, asserted=False",True
+T02,normal,owl:inverseOf: Python isRequiredBy Data Scientist,(Python isRequiredBy DataScientist),"inferred=True, asserted=False",inferred=True,True
+T03,normal,rdfs:subPropertyOf: requiresMandatory ⊑ requires,(DataScientist requires Python),"inferred=True, asserted=False",inferred=True,True
+T04,normal,Q1 implied skills of Ali Raza,Q1(CAND=Ali Raza),contains Machine Learning and Deep Learning,"['Data Analysis', 'Databases', 'Deep Learning', 'DevOps', 'Machine Learning']",True
+T05,normal,Q2 jobs requiring Docker,Q2(SKILL=Docker),5 jobs,5,True
+T06,normal,Q3 Sara Khan's missing mandatory skills for Data Scientist,"Q3(Sara Khan, Data Scientist)",['Machine Learning'],['Machine Learning'],True
+T07,normal,Q4 most demanded skill,Q4(),Python first with 6 jobs,"{'skill': 'Python', 'jobs': '6'}",True
+T08,normal,Q5 candidates covering Backend Developer's mandatory skills,Q5(JOB=Backend Developer),['Zain Abbas'],['Zain Abbas'],True
+T09,normal,Q6 prerequisites of Deep Learning,Q6(SKILL=Deep Learning),"['Machine Learning','Python','Statistics']","['Machine Learning', 'Python', 'Statistics']",True
+T10,normal,Q8 specialisations of Machine Learning (transitive),Q8(SKILL=Machine Learning),"contains PyTorch, NLP, spaCy","['Computer Vision', 'Deep Learning', 'NLP', 'OpenCV', 'PyTorch', 'Scikit-learn', 'TensorFlow', 'spaCy']",True
+T11,normal,R3+R4: Ali Raza is eligible for Data Scientist and ML Engineer,eligible_jobs(Ali Raza),"['Data Scientist','ML Engineer']","['Data Scientist', 'ML Engineer']",True
+T12,normal,R3: Sara Khan is not eligible for Data Scientist (missing Machine Learning),"analyze(Sara Khan, Data Scientist)","eligible=False, missing=['Machine Learning']","eligible=False, missing=['Machine Learning']",True
+T13,normal,R5 learning path puts prerequisite Statistics before Deep Learning,"analyze(Bilal Ahmed, ML Engineer).learning_path","Statistics, Deep Learning, Docker","['Statistics', 'Deep Learning', 'Docker']",True
+T14,edge,"R4 experience gap: Bilal has 1 year, ML Engineer needs 3","analyze(Bilal Ahmed, ML Engineer).experience","ok=False, required=3","{'ok': False, 'required': 3, 'actual': 1}",True
+T15,edge,R4 education gap: Hassan (Bachelor) vs NLP Engineer (Master),"analyze(Hassan Ali, NLP Engineer).education","ok=False, required=Master","{'ok': False, 'required': 'Master', 'actual': 'Bachelor'}",True
+T16,normal,Ayesha Malik is eligible for DevOps Engineer,eligible_jobs(Ayesha Malik),['DevOps Engineer'],['DevOps Engineer'],True
+T17,normal,Ranking puts eligible jobs first,rank_jobs(Ali Raza),"first two are eligible, third is not","[True, True, False]",True
+T18,edge,R8 score stays within 0..100 for all 64 candidate-job pairs,all pairs,min>=0 and max<=100,"min=10, max=100",True
+T19,conflict,R6 flags Fatima Noor: PyTorch and OpenCV claimed without Python,consistency_issues(),"2 issues, both for Fatima Noor","[{'candidate': 'Fatima Noor', 'claimed_skill': 'OpenCV', 'missing_prerequisite': 'Python'}, {'candidate': 'Fatima Noor', 'claimed_skill': 'PyTorch', 'missing_prerequisite': 'Python'}]",True
+T20,conflict,R6 raises no issue for the 7 consistent candidates,consistency_issues() minus Fatima,[],[],True
+T21,conflict,SPARQL Q7 and the Python implementation of R6 agree,Q7() vs consistency_issues(),identical rows,2 vs 2 rows,True
+T22,missing,A candidate with no skills gets no eligible job and a warning,"add_candidate('Empty', [])","0 eligible jobs, warning shown","eligible=0, all mandatory missing=True",True
+T23,missing,"Unknown skills (Rust, Haskell) are reported, never added to the ontology","extract_cv('Skills: Python, Rust, Haskell.')","skills=['Python'], unknown=['Rust','Haskell']","skills=['Python'], unknown=['Rust', 'Haskell']",True
+T24,missing,A job description with no known skill yields no mandatory skills,extract_jd('We need a friendly team player.'),mandatory=[],[],True
+T25,missing,Negation: 'I have not worked with Docker' does not yield Docker,extract_cv('Skills: Python. I have not worked with Docker.'),['Python'],['Python'],True
+T26,invalid,Empty CV text does not crash the extractor,extract_cv(''),"skills=[], years=0","skills=[], years=0",True
+T27,invalid,Unknown candidate name returns an empty result set,Q1(CAND='Nobody'),[],[],True
+T28,invalid,Quote/SPARQL injection in a parameter is escaped; LLM provider without key falls back to the lexicon,"Q1(CAND='x"" } UNION { ?s ?p ?o } #'); Extractor('claude', no key)",[] and provider='lexicon' with warning,"injection rows=0, provider=lexicon, warning=True",True

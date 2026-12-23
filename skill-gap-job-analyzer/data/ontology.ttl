@@ -1,0 +1,79 @@
+@prefix ex: <http://example.org/jobmatch#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Domain a owl:Class ;
+    rdfs:label "Domain / Concept" ;
+    rdfs:subClassOf ex:Skill .
+
+ex:Framework a owl:Class ;
+    rdfs:label "Framework" ;
+    rdfs:subClassOf ex:Skill .
+
+ex:ProgrammingLanguage a owl:Class ;
+    rdfs:label "Programming Language" ;
+    rdfs:subClassOf ex:Skill .
+
+ex:Tool a owl:Class ;
+    rdfs:label "Tool" ;
+    rdfs:subClassOf ex:Skill .
+
+ex:educationLevel a owl:DatatypeProperty ;
+    rdfs:domain ex:Candidate ;
+    rdfs:range xsd:string .
+
+ex:hasSkill a owl:ObjectProperty ;
+    rdfs:domain ex:Candidate ;
+    rdfs:range ex:Skill .
+
+ex:isRequiredBy a owl:ObjectProperty ;
+    owl:inverseOf ex:requires .
+
+ex:minEducation a owl:DatatypeProperty ;
+    rdfs:domain ex:Job ;
+    rdfs:range xsd:string .
+
+ex:minYearsExperience a owl:DatatypeProperty ;
+    rdfs:domain ex:Job ;
+    rdfs:range xsd:integer .
+
+ex:requiresMandatory a owl:ObjectProperty ;
+    rdfs:domain ex:Job ;
+    rdfs:range ex:Skill ;
+    rdfs:subPropertyOf ex:requires .
+
+ex:requiresOptional a owl:ObjectProperty ;
+    rdfs:domain ex:Job ;
+    rdfs:range ex:Skill ;
+    rdfs:subPropertyOf ex:requires .
+
+ex:requiresPrerequisite a owl:ObjectProperty ;
+    rdfs:domain ex:Skill ;
+    rdfs:range ex:Skill .
+
+ex:subSkillOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain ex:Skill ;
+    rdfs:range ex:Skill .
+
+ex:yearsExperience a owl:DatatypeProperty ;
+    rdfs:domain ex:Candidate ;
+    rdfs:range xsd:integer .
+
+ex:requires a owl:ObjectProperty ;
+    rdfs:domain ex:Job ;
+    rdfs:range ex:Skill .
+
+ex:Candidate a owl:Class ;
+    rdfs:label "Candidate" .
+
+ex:Job a owl:Class ;
+    rdfs:label "Job" ;
+    owl:disjointWith ex:Candidate .
+
+ex:Skill a owl:Class ;
+    rdfs:label "Skill" ;
+    owl:disjointWith ex:Candidate,
+        ex:Job .
+

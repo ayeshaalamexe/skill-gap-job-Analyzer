@@ -1,0 +1,106 @@
+============================================================================== 
+PART A — STORED KNOWLEDGE (RDF triples in data/kb.ttl)
+==============================================================================
+Asserted triples: 396 | after OWL-RL reasoning: 1007 (+611 inferred)
+Skills: 43 | Jobs: 8 | Candidates: 8
+   Ali Raza hasSkill PyTorch
+   PyTorch subSkillOf Deep Learning
+   Deep Learning subSkillOf Machine Learning
+   ML Engineer requiresMandatory Docker
+   Kubernetes requiresPrerequisite Docker
+
+============================================================================== 
+PART B — OWL-RL INFERENCE (facts NOT asserted, derived by the reasoner)
+==============================================================================
+  PyTorch subSkillOf MachineLearning  asserted=False inferred=True  <- owl:TransitiveProperty (PyTorch⊑DL⊑ML)
+  Python isRequiredBy DataScientist    asserted=False inferred=True  <- owl:inverseOf ex:requires
+  DataScientist requires Python           asserted=False inferred=True  <- rdfs:subPropertyOf (requiresMandatory ⊑ requires)
+  Python type Skill            asserted=False inferred=True  <- rdfs:subClassOf (ProgrammingLanguage ⊑ Skill)
+
+============================================================================== 
+PART C — SPARQL QUERIES (expected vs actual)
+==============================================================================
+
+Q1: Skills implied by a candidate's stated skills (R2)  {'CAND': 'Ali Raza'}
+  expected: includes Machine Learning (implied by PyTorch)
+  actual  : [{'implied_skill': 'Data Analysis'}, {'implied_skill': 'Databases'}, {'implied_skill': 'Deep Learning'}, {'implied_skill': 'DevOps'}, {'implied_skill': 'Machine Learning'}]
+  result  : PASS
+
+Q2: Jobs that require a given skill  {'SKILL': 'Docker'}
+  expected: 5 jobs
+  actual  : [{'job': 'Backend Developer'}, {'job': 'Computer Vision Engineer'}, {'job': 'DevOps Engineer'}, {'job': 'ML Engineer'}, {'job': 'NLP Engineer'}]
+  result  : PASS
+
+Q3: Mandatory skills a candidate is missing for a job (R3)  {'CAND': 'Sara Khan', 'JOB': 'Data Scientist'}
+  expected: ['Machine Learning']
+  actual  : [{'missing_skill': 'Machine Learning'}]
+  result  : PASS
+
+Q4: Most demanded skills (number of jobs requiring each)  {}
+  expected: Python is #1 (6 jobs)
+  actual  : [{'skill': 'Python', 'jobs': '6'}, {'skill': 'Docker', 'jobs': '5'}, {'skill': 'Git', 'jobs': '4'}, {'skill': 'AWS', 'jobs': '3'}, {'skill': 'Deep Learning', 'jobs': '3'}, {'skill': 'Kubernetes', 'jobs': '3'}, {'skill': 'SQL', 'jobs': '3'}, {'skill': 'Data Visualization', 'jobs': '2'}] ...
+  result  : PASS
+
+Q5: Candidates whose skills cover all mandatory skills of a job (R3)  {'JOB': 'Backend Developer'}
+  expected: ['Zain Abbas']
+  actual  : [{'candidate': 'Zain Abbas'}]
+  result  : PASS
+
+Q6: Prerequisites of a skill  {'SKILL': 'Deep Learning'}
+  expected: ML, Python, Statistics
+  actual  : [{'prerequisite': 'Machine Learning'}, {'prerequisite': 'Python'}, {'prerequisite': 'Statistics'}]
+  result  : PASS
+
+Q7: Inconsistent claims: skill claimed without its prerequisite (R6)  {}
+  expected: Fatima Noor claims PyTorch & OpenCV without Python
+  actual  : [{'candidate': 'Fatima Noor', 'claimed_skill': 'OpenCV', 'missing_prerequisite': 'Python'}, {'candidate': 'Fatima Noor', 'claimed_skill': 'PyTorch', 'missing_prerequisite': 'Python'}]
+  result  : PASS
+
+Q8: All specialisations of a skill (transitive taxonomy, R1)  {'SKILL': 'Machine Learning'}
+  expected: includes PyTorch, TensorFlow, Scikit-learn, NLP, spaCy ...
+  actual  : [{'specialisation': 'Computer Vision'}, {'specialisation': 'Deep Learning'}, {'specialisation': 'NLP'}, {'specialisation': 'OpenCV'}, {'specialisation': 'PyTorch'}, {'specialisation': 'Scikit-learn'}, {'specialisation': 'TensorFlow'}, {'specialisation': 'spaCy'}]
+  result  : PASS
+
+============================================================================== 
+PART D — RULES R1..R8 (inference patterns)
+==============================================================================
+R1 Taxonomy transitivity (OWL-RL)
+     subSkillOf(x,y) ∧ subSkillOf(y,z) → subSkillOf(x,z)   [owl:TransitiveProperty]
+R2 Implied skills
+     hasSkill(c,s) ∧ subSkillOf(s,t) → impliedSkill(c,t)   (a PyTorch user implicitly knows Deep Learning and Machine Learning)
+R3 Mandatory-skill coverage
+     mandatory(j,m) is satisfied for c  ⇔  ∃q: hasSkill(c,q) ∧ (q = m ∨ subSkillOf(q,m))
+R4 Experience & education constraints
+     years(c) ≥ minYears(j)  ∧  rank(edu(c)) ≥ rank(minEdu(j));  eligible(c,j) ⇔ R3 ∧ R4 hold for all requirements
+R5 Learning path
+     missing(c,m) ∧ requiresPrerequisite(m,p) ∧ ¬has(c,p) → learn p before m (prerequisites ordered depth-first)
+R6 Consistency check
+     hasSkill(c,s) ∧ requiresPrerequisite(s,p) ∧ ¬has(c,p) → inconsistentClaim(c,s,p)
+R7 Vocabulary grounding of LLM output
+     extracted term t → skill s iff label(s) or altLabel(s) normalises to t; otherwise t is reported as unknown, never added
+R8 Match score and status
+     score = round(100·(0.7·mandatoryCoverage + 0.2·optionalCoverage + 0.1·(expOK + eduOK)/2)); status from eligibility / coverage
+
+--- Worked example: Ali Raza  ->  Data Scientist (reasoning trace) ---
+   Candidate: Ali Raza  →  Job: Data Scientist
+   R3 ✓ mandatory Machine Learning — via PyTorch ⊑ Deep Learning ⊑ Machine Learning  (R1/R2)
+   R3 ✓ mandatory Python — stated directly
+   R3 ✓ mandatory SQL — stated directly
+   R3 ✓ mandatory Statistics — stated directly
+   R3 ✗ optional  Data Visualization — no stated skill covers it
+   R3 ✓ optional  Pandas — stated directly
+   R3 ✗ optional  Scikit-learn — no stated skill covers it
+   R4 ✓ experience: 3 yr(s) vs 2 required
+   R4 ✓ education: Master vs Bachelor required
+   R8 score = 87  →  status: Eligible
+   Decision: ELIGIBLE
+
+--- Worked example: Bilal Ahmed  ->  ML Engineer (R5 learning path) ---
+   missing: ['Deep Learning', 'Docker']
+   1. Statistics  (prerequisite of Deep Learning)
+   2. Deep Learning  (mandatory for ML Engineer)
+   3. Docker  (mandatory for ML Engineer)
+
+--- Worked example: conflicting information (R6) ---
+   {'candidate': 'Fatima Noor', 'claimed_skill': 'OpenCV', 'missing_prerequisite': 'Python'}
+   {'candidate': 'Fatima Noor', 'claimed_skill': 'PyTorch', 'missing_prerequisite': 'Python'}

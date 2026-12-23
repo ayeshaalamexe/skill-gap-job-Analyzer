@@ -1,0 +1,182 @@
+{
+  "provider": "lexicon",
+  "model": "default",
+  "warnings": [],
+  "extraction": {
+    "cv_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "n": 8
+    },
+    "cv_skills_hard": {
+      "precision": 1.0,
+      "recall": 0.889,
+      "f1": 0.941,
+      "n": 7
+    },
+    "jd_mandatory": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "n": 8
+    },
+    "jd_optional": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "n": 8
+    }
+  },
+  "matching": {
+    "pairs": 64,
+    "reasoner_accuracy": 1.0,
+    "end_to_end_accuracy": 1.0
+  },
+  "missing_skill": {
+    "cases": 8,
+    "reasoner_accuracy": 1.0,
+    "end_to_end_accuracy": 1.0
+  },
+  "details": {
+    "cv_hard": [
+      {
+        "id": "H1",
+        "text": "Recent BSc graduate with two years of hands-on work. Built NLP pipelines with spaCy and sklearn; deployed on k8s. Familiar with Postgres. Never used Docker.",
+        "gold": "NLP, spaCy, Scikit-learn, Kubernetes, PostgreSQL",
+        "predicted": "NLP, spaCy, Scikit-learn, Kubernetes, PostgreSQL",
+        "missed": "",
+        "spurious": "",
+        "unknown": ""
+      },
+      {
+        "id": "H2",
+        "text": "I enjoy data work: crunching numbers in Excel and drawing dashboards in Tableau. Some Rust on weekends.",
+        "gold": "Excel, Tableau",
+        "predicted": "Excel, Tableau",
+        "missed": "",
+        "spurious": "",
+        "unknown": ""
+      },
+      {
+        "id": "H3",
+        "text": "Full-stack engineer: React and TypeScript on the front end, NodeJS and MongoDB on the back end, source control with Git.",
+        "gold": "React, TypeScript, Node.js, MongoDB, Git",
+        "predicted": "React, TypeScript, Node.js, MongoDB, Git",
+        "missed": "",
+        "spurious": "",
+        "unknown": ""
+      },
+      {
+        "id": "H4",
+        "text": "Machine learning researcher using TensorFlow and Keras; strong with linear algebra. No experience with cloud platforms.",
+        "gold": "Machine Learning, TensorFlow",
+        "predicted": "Machine Learning, TensorFlow",
+        "missed": "",
+        "spurious": "",
+        "unknown": ""
+      },
+      {
+        "id": "H5",
+        "text": "Linux sysadmin turned DevOps: Terraform, CI/CD pipelines in Jenkins, containers with Docker, running on AWS.",
+        "gold": "Linux, DevOps, Terraform, CI/CD, Docker, AWS",
+        "predicted": "Linux, DevOps, Terraform, CI/CD, Docker, AWS",
+        "missed": "",
+        "spurious": "",
+        "unknown": ""
+      },
+      {
+        "id": "H6",
+        "text": "Python and R for statistical analysis; occasional C++ for performance-critical parts. Studied for a PhD in statistics.",
+        "gold": "Python, R, Statistics, C++",
+        "predicted": "Python, R, Statistics, C++",
+        "missed": "",
+        "spurious": "",
+        "unknown": ""
+      },
+      {
+        "id": "H7",
+        "text": "Wrote neural nets in Keras and automated releases with GitHub Actions. Comfortable on the command line of a Debian server.",
+        "gold": "Deep Learning, CI/CD, Linux",
+        "predicted": "",
+        "missed": "CI/CD, Deep Learning, Linux",
+        "spurious": "",
+        "unknown": ""
+      }
+    ],
+    "missing": [
+      {
+        "candidate": "Sara Khan",
+        "job": "Data Scientist",
+        "gold": "Machine Learning",
+        "reasoner": "Machine Learning",
+        "end_to_end": "Machine Learning",
+        "correct_kb": true,
+        "correct_e2e": true
+      },
+      {
+        "candidate": "Bilal Ahmed",
+        "job": "ML Engineer",
+        "gold": "Deep Learning, Docker",
+        "reasoner": "Deep Learning, Docker",
+        "end_to_end": "Deep Learning, Docker",
+        "correct_kb": true,
+        "correct_e2e": true
+      },
+      {
+        "candidate": "Fatima Noor",
+        "job": "Computer Vision Engineer",
+        "gold": "Python",
+        "reasoner": "Python",
+        "end_to_end": "Python",
+        "correct_kb": true,
+        "correct_e2e": true
+      },
+      {
+        "candidate": "Hassan Ali",
+        "job": "Backend Developer",
+        "gold": "Python, SQL",
+        "reasoner": "Python, SQL",
+        "end_to_end": "Python, SQL",
+        "correct_kb": true,
+        "correct_e2e": true
+      },
+      {
+        "candidate": "Omar Farooq",
+        "job": "ML Engineer",
+        "gold": "Docker",
+        "reasoner": "Docker",
+        "end_to_end": "Docker",
+        "correct_kb": true,
+        "correct_e2e": true
+      },
+      {
+        "candidate": "Ayesha Malik",
+        "job": "Backend Developer",
+        "gold": "Backend Development, SQL",
+        "reasoner": "Backend Development, SQL",
+        "end_to_end": "Backend Development, SQL",
+        "correct_kb": true,
+        "correct_e2e": true
+      },
+      {
+        "candidate": "Ali Raza",
+        "job": "Data Analyst",
+        "gold": "Data Visualization, Excel",
+        "reasoner": "Data Visualization, Excel",
+        "end_to_end": "Data Visualization, Excel",
+        "correct_kb": true,
+        "correct_e2e": true
+      },
+      {
+        "candidate": "Zain Abbas",
+        "job": "Data Scientist",
+        "gold": "Machine Learning, Statistics",
+        "reasoner": "Machine Learning, Statistics",
+        "end_to_end": "Machine Learning, Statistics",
+        "correct_kb": true,
+        "correct_e2e": true
+      }
+    ]
+  }
+}
